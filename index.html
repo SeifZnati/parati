@@ -561,6 +561,11 @@
                 <div class="letter-title">Open When You Feel Far From Me</div>
                 <div class="letter-subtitle">Even from far, I'm here</div>
             </div>
+            <div class="letter-card" id="finalLetterCard" style="display:none" onclick="openLetter('final')">
+                <span class="letter-icon">🕊️</span>
+                <div class="letter-title">One Last Letter</div>
+                <div class="letter-subtitle">From me, with all my heart</div>
+            </div>
         </div>
 
         <div class="spotify-player-container">
@@ -653,6 +658,20 @@
                         <div class="lock-icon">🔒</div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- One Last Letter: first-visit prompt -->
+    <div class="modal" id="finalPrompt" style="z-index:20000;">
+        <div class="modal-content" style="max-width:480px;text-align:center;">
+            <div style="font-size:3.5em;margin-bottom:10px;">🕊️</div>
+            <h2 style="color:#ff1493;font-size:1.8em;margin-bottom:14px;">There's one last letter</h2>
+            <p style="line-height:1.8;margin-bottom:10px;">I wrote something for you, Kari. You don't have to read it.</p>
+            <p style="line-height:1.8;margin-bottom:26px;font-style:italic;color:#ff69b4;">If you choose not to, it will disappear for good and you won't be able to open it again.</p>
+            <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+                <button onclick="acceptFinalLetter()" style="background:linear-gradient(135deg,#ff69b4,#ff1493);color:white;border:none;padding:14px 30px;border-radius:50px;font-family:Georgia,serif;font-size:1.05em;cursor:pointer;box-shadow:0 6px 18px rgba(255,20,147,0.35);">Read it 💌</button>
+                <button onclick="declineFinalLetter()" style="background:#fff;color:#c71585;border:2px solid #ffb3d9;padding:12px 28px;border-radius:50px;font-family:Georgia,serif;font-size:1.05em;cursor:pointer;">No, thank you</button>
             </div>
         </div>
     </div>
@@ -1047,6 +1066,28 @@
 </div>
 </div>`
         },
+        final: {
+            title: "One Last Letter 🕊️",
+            content: `<p>Kari, vida mía,</p>
+
+<p>I'm so sorry that it ended like this. I never wanted it to, and I'm sorry for every way I made it harder than it had to be.</p>
+
+<p>I'm sorry that I couldn't be enough for you. You deserved someone who could give you everything you gave me, and I wish I had been better at it. I'm sorry for the tears, the tantrums, and the times I wasn't there the way you needed me. I'm sorry for everything.</p>
+
+<p>But I want you to know that I cherish every memory we made. Every trip, every song you sent me, every meal you saved a bit of for me to try. The nights talking for hours, your laugh, the way you held my hand. Teaching you French and learning Spanish from you. None of it was small to me. It was the best time of my life, and I'm grateful for it.</p>
+
+<p>I loved you, and I still love you. <strong>That didn't stop when the relationship did.</strong> I won't pretend otherwise, because you deserve honesty from me more than anything.</p>
+
+<p>About this website: it was made for you, and it's yours. If you want to keep it, please do, and I'll leave it up for as long as you like. If it hurts to see it, I understand completely. Just tell me, or I'll take it down myself before our one-year anniversary, on February 15, 2027. Whatever you choose is the right choice.</p>
+
+<p>You are the smartest, strongest, kindest person I know. You'll keep becoming the woman you dream of being, and I'll be cheering for you every step of the way, even if it's from far away.</p>
+
+<p>And if you ever need someone, for anything at all, a friend, an ear, a voice note at 2am, I'll be here. I'm not going anywhere. I will keep being there for you, always.</p>
+
+<p>Thank you for existing, Kari. Thank you for choosing me for a while. Te amo, and I always will in some way.</p>
+
+<p style="text-align:right;font-style:italic;margin-top:30px;">Always yours, in whatever way you'll let me be,<br>Seif ❤️</p>`
+        },
         date: {
             title: "Our Special Date 💑",
             content: `<p>My love,</p><p>I have been counting for weeks for this moment to arrive, every second, every hour I was thinking of this exact thing happening again and again in my mind.</p><p>Every moment with you is a gift from the universe, but tonight is extra special.</p><p><strong>You are the reason I am keeping up in life.</strong> <em>Tu es ma lumière dans l'obscurité. Eres mi razón de ser.</em></p><p>I love teaching you French because that means more time together. I love playing LinkedIn with the smartest woman ever. I love talking about you with everyone.</p><p><strong>I will follow you everywhere, even to the horrible Germany if I need to.</strong></p><p>I offer you this ring as a promise that one day you will get a bigger better one and we will see each other as my bride in 3 weddings all around the world.</p><p><em>Je t'aime plus que tout au monde. Te amo más de lo que las palabras pueden expresar.</em></p><div id="proposalSection" style="margin-top:50px;text-align:center;"><h2 style="font-size:2.5em;color:#ff1493;margin-bottom:30px;">¿Quieres ser mi novia? 💕</h2><div style="display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;"><button id="yesBtn" onclick="handleYes()" style="background:linear-gradient(135deg,#ff69b4,#ff1493);color:white;border:3px solid white;padding:20px 40px;font-size:1.5em;border-radius:50px;cursor:pointer;box-shadow:0 10px 30px rgba(255,105,180,0.5);transition:all 0.3s ease;font-weight:bold;">Sí ❤️</button><button id="noBtn" onclick="handleNo()" style="background:linear-gradient(135deg,#ffc1e0,#ffb3d9);color:#ff1493;border:3px solid #ff69b4;padding:20px 40px;font-size:1.5em;border-radius:50px;cursor:pointer;box-shadow:0 5px 15px rgba(255,182,193,0.4);transition:all 0.3s ease;font-weight:bold;">No</button></div></div><div id="celebrationSection" style="display:none;margin-top:50px;text-align:center;"><h2 style="font-size:3em;color:#ff1493;margin-bottom:20px;animation:pulse 1s ease-in-out infinite;">🎉 ¡SÍ DIJO QUE SÍ! 🎉</h2><p style="font-size:1.5em;color:#ff69b4;margin-bottom:30px;">¡Ahora somos novios oficialmente! 💑</p><div style="font-size:4em;animation:float 2s ease-in-out infinite;">💕💖💗💓💝💞</div></div><p style="text-align:right;font-style:italic;margin-top:30px;display:none;" id="signatureDate">Yours forever and always,<br>Seif ❤️</p>`
@@ -1109,7 +1150,9 @@
 
     // True when any popup (letter, lock, Sugar Cube, birthday) is open
     function anyOverlayOpen() {
-        return document.getElementById('modal').classList.contains('active')
+        const fp = document.getElementById('finalPrompt');
+        return (fp && fp.classList.contains('active'))
+            || document.getElementById('modal').classList.contains('active')
             || document.getElementById('lockedModal').classList.contains('active')
             || document.getElementById('sugarCubeOverlay').classList.contains('show')
             || document.getElementById('bdayOverlay').classList.contains('show');
@@ -1761,7 +1804,46 @@
         }
     }
 
+    /* ── One Last Letter: ask on first visit ──
+       "read"    -> letter opens, and its card stays in the grid so she can reread it
+       "declined"-> letter is deleted from the page and never offered again
+       (the choice is remembered in this browser, via localStorage) */
+    function getFinalChoice() {
+        try { return localStorage.getItem('finalLetterChoice'); } catch (e) { return null; }
+    }
+    function setFinalChoice(v) {
+        try { localStorage.setItem('finalLetterChoice', v); } catch (e) {}
+    }
+    function removeFinalLetter() {
+        delete letters.final;
+        const card = document.getElementById('finalLetterCard');
+        if (card) card.remove();
+        const prompt = document.getElementById('finalPrompt');
+        if (prompt) prompt.remove();
+    }
+    function acceptFinalLetter() {
+        setFinalChoice('read');
+        document.getElementById('finalPrompt').classList.remove('active');
+        document.getElementById('finalLetterCard').style.display = '';
+        openLetter('final');
+    }
+    function declineFinalLetter() {
+        setFinalChoice('declined');
+        removeFinalLetter();
+    }
+    function initFinalLetter() {
+        const choice = getFinalChoice();
+        if (choice === 'declined') { removeFinalLetter(); return; }
+        if (choice === 'read') {
+            document.getElementById('finalLetterCard').style.display = '';
+            document.getElementById('finalPrompt').remove();
+            return;
+        }
+        document.getElementById('finalPrompt').classList.add('active');
+    }
+
     /* ── init ── */
+    initFinalLetter();
     buildSugarCubeReasons();
     initTogether();
     initMap();
