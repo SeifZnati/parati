@@ -1432,37 +1432,28 @@
         return { text: `✨ ${daysToRound} ${daysToRound === 1 ? 'day' : 'days'} until ${nextRound} days together`, celebrate: false };
     }
 
-    let lastMilestoneDay = null;
+    // The counter is frozen at this moment: our last day.
+    const TOGETHER_END = new Date("December 8, 2026 12:59:00");
+
     function updateTogether() {
-        const now = new Date();
         const box = document.getElementById('milestoneBox');
-        if (now < TOGETHER_SINCE) {
-            document.getElementById('togetherDays').textContent = '0';
-            box.textContent = 'Our story starts soon… 💕';
-            return;
-        }
-        const ms = now - TOGETHER_SINCE;
-        document.getElementById('togetherDays').textContent = Math.floor(ms / 86400000).toLocaleString();
+        const ms = Math.max(0, TOGETHER_END - TOGETHER_SINCE);
+        const days = Math.floor(ms / 86400000);
+        document.getElementById('togetherDays').textContent = days.toLocaleString();
         document.getElementById('tgHours').textContent = Math.floor((ms % 86400000) / 3600000);
         document.getElementById('tgMinutes').textContent = Math.floor((ms % 3600000) / 60000);
         document.getElementById('tgSeconds').textContent = Math.floor((ms % 60000) / 1000);
-
-        const calDays = calendarDaysBetween(TOGETHER_SINCE, now);
-        if (calDays !== lastMilestoneDay) {
-            lastMilestoneDay = calDays;
-            const m = getMilestoneMessage(calDays, now);
-            box.textContent = m.text;
-            box.classList.toggle('celebrate', m.celebrate);
-            if (m.celebrate) setTimeout(createConfetti, 600);
-            updateReasonOfDay();
-        }
+        box.classList.remove('celebrate');
+        box.textContent = `🕊️ I was grateful to love you and know you for ${days.toLocaleString()} days`;
+        updateReasonOfDay();
     }
 
     function initTogether() {
-        const since = TOGETHER_SINCE.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-        document.getElementById('togetherSince').textContent = `Since ${since}, the night you said sí ❤️`;
-        updateTogether();
-        setInterval(updateTogether, 1000);
+        const fmt = { day: 'numeric', month: 'long', year: 'numeric' };
+        const since = TOGETHER_SINCE.toLocaleDateString('en-GB', fmt);
+        const until = TOGETHER_END.toLocaleDateString('en-GB', fmt);
+        document.getElementById('togetherSince').textContent = `From ${since}, the night you said sí, to ${until} ❤️`;
+        updateTogether(); // runs once: the counter no longer ticks
     }
 
     /* ── Reason of the day ── */
